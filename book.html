@@ -38,11 +38,12 @@ figure{margin:18px 0 6px;text-align:center}
 figure img{max-width:100%;height:auto!important}
 p.caption{text-align:center;font-size:.86em;color:var(--muted);margin-bottom:20px}
 p.muted{color:var(--muted);font-style:normal;border-right:3px solid var(--line);padding-right:12px}
-p.ref{direction:ltr;text-align:left;font-size:.8em;line-height:1.5;word-break:break-word}
+p.ref{direction:ltr;text-align:left!important;font-size:.8em;line-height:1.5;word-break:break-word}
 p.signature{font-weight:700;margin-top:16px}
 p.list-entry{margin:0 0 6px}
 p.tp-author{text-align:center;font-size:1.3em;font-weight:700}
 p.tp-year{text-align:center;color:var(--muted)}
+p.tp-updated{text-align:center;color:var(--muted);font-size:.85em;margin-top:18px}
 h2.dedication{text-align:center;margin-top:48px}
 h2.dedication ~ p{text-align:center}
 h1#intro ~ p{text-align:justify}
@@ -72,6 +73,7 @@ math[display=block]{display:inline math;math-style:normal}
  h2{font-size:13.5pt;break-after:avoid}
  h3{font-size:11.5pt;break-after:avoid}
  h2.front-list{break-before:page}
+ h2.refs-head{break-before:page}
  h2.dedication{margin-top:45mm}
  figure,table,.eq{break-inside:avoid}
  p.caption{break-before:avoid}
@@ -87,7 +89,7 @@ math[display=block]{display:inline math;math-style:normal}
 <div class="cover"><img alt="أساسيات الهندسة الصناعية، د. رامز عساف" loading="lazy" src="media/image1.jpg" style="width:5.83in"/></div>
 <section class="titlepage"><h1 class="book-title">أساسيات الهندسة الصناعية</h1>
 <p class="tp-author">د. رامز عساف</p>
-<p class="tp-year">2026</p></section>
+<p class="tp-year">2026</p><p class="tp-updated">تاريخ آخر تحديث: 29 تشرين الثاني (نوفمبر) 2026</p></section>
 <h1 class="chapter" id="intro">مقدمة الكتاب</h1>
 <p>ورشة تتأخر طلباتها، وعيادة يطول انتظارها، وشحنة لم
 تصل: تتباعد المشاهد ويجمعها سؤال واحد. كيف ننظم العمل والموارد والقرارات
@@ -629,7 +631,7 @@ Flowchart) ترتيب الأنشطة والقرارات والانتقالات �
 48 وحدة/ساعة، ووقت التشغيل 7 ساعات. احسب حد الإنتاج اليومي، ثم حدّه إذا ارتفعت المرحلة
 الثانية إلى 50، دون أعطال أو خسائر
 جودة.</p>
-<h2 id="s1-16">1.16 مراجع الفصل 1</h2>
+<h2 class="refs-head" id="s1-16">1.16 مراجع الفصل 1</h2>
 <p class="ref" dir="ltr">[1] Institute of Industrial and Systems Engineers, Industrial and
 Systems Engineering Body of Knowledge (ISE BoK), rev. ed., 2026.
 [Online]. Available:
@@ -1008,7 +1010,7 @@ Cliffs, NJ, USA: Prentice Hall, 1993. Further reading: 2, 18.</p>
 <p>ح 2.2: تُقيّم ثلاثة أخطار
 بمصفوفة ترتيب أولي: أ احتمال 3 وشدة 2، ب احتمال 1 وشدة 3، ج احتمال 2 وشدة 2. احسب الدرجات ورتبها، ثم فسّر لماذا لا يجوز قبول الخطر ب
 تلقائيًا.</p>
-<h2 id="s2-11">2.11 مراجع الفصل 2</h2>
+<h2 class="refs-head" id="s2-11">2.11 مراجع الفصل 2</h2>
 <p class="ref" dir="ltr">[1] Institute of Industrial and Systems Engineers, Industrial and
 Systems Engineering Body of Knowledge (ISE BoK), rev. ed., 2026.
 [Online]. Available:
@@ -1329,7 +1331,7 @@ CI_{95\text{\%}} \approx 0.10 \pm 1.96 \times 0.015 = \lbrack 0.0706,0.1294\rbra
 مم². احسب انحراف القياس المجمع ونسبته إلى
 الانحراف الكلي؛ ولا تستخدم النسبة حد قبول عام. افترض استقلال مكونات
 التباين.</p>
-<h2 id="s3-9">3.9 مراجع الفصل 3</h2>
+<h2 class="refs-head" id="s3-9">3.9 مراجع الفصل 3</h2>
 <p class="ref" dir="ltr">[1] Institute of Industrial and Systems Engineers, Industrial and
 Systems Engineering Body of Knowledge (ISE BoK), rev. ed., 2026.
 [Online]. Available:
@@ -2087,7 +2089,7 @@ Time)
 بالثواني 40،42،38،41،39. تقييم الأداء
 110% والسماحات 12% من الزمن
 المعياري الكلي. احسب الزمن الطبيعي والمعياري.</p>
-<h2 id="s4-17">4.17 مراجع الفصل 4</h2>
+<h2 class="refs-head" id="s4-17">4.17 مراجع الفصل 4</h2>
 <p class="ref" dir="ltr">[1] Institute of Industrial and Systems Engineers, Industrial and
 Systems Engineering Body of Knowledge (ISE BoK), rev. ed., 2026.
 [Online]. Available:
@@ -2556,7 +2558,7 @@ UCL = \text{min}(1,0.10 + 3\sqrt{\frac{0.10 \times 0.90}{100}}) = 0.19
 مرتفع)=84،(أ مرتفع،ب مرتفع)=96. احسب أثري أ وب وأثر التفاعل وفق فرق متوسطي إشارات الضرب. عرّف
 أثر العامل بمتوسط المستوى المرتفع ناقص المنخفض؛ وللتفاعل اطرح متوسط
 الحالتين المختلفتين في المستوى من متوسط الحالتين المتشابهتين.</p>
-<h2 id="s5-14">5.14 مراجع الفصل 5</h2>
+<h2 class="refs-head" id="s5-14">5.14 مراجع الفصل 5</h2>
 <p class="ref" dir="ltr">[1] Institute of Industrial and Systems Engineers, Industrial and
 Systems Engineering Body of Knowledge (ISE BoK), rev. ed., 2026.
 [Online]. Available:
@@ -2955,7 +2957,7 @@ Cliffs, NJ, USA: Prentice Hall, 1993. Further reading: 8.</p>
 سعر 10 ودفعة 1,000 واحتفاظ 2 للوحدة سنويًا. البديل ب:
 سعر 9.8 ودفعة 2,000 واحتفاظ 1.96. احسب التكلفة السنوية
 الكلية لكل بديل بما فيها الشراء.</p>
-<h2 id="s6-11">6.11 مراجع الفصل 6</h2>
+<h2 class="refs-head" id="s6-11">6.11 مراجع الفصل 6</h2>
 <p class="ref" dir="ltr">[1] Institute of Industrial and Systems Engineers, Industrial and
 Systems Engineering Body of Knowledge (ISE BoK), rev. ed., 2026.
 [Online]. Available:
@@ -3708,7 +3710,7 @@ t_{e} = \frac{2 + 4 \times 4 + 8}{6} \approx 4.333 \\
 5 والمتشائم 14 يومًا. احسب المتوسط
 والتباين. في مسار ثابت مستقل الأنشطة، متوسط المدة 20 وتباينها 9؛ قدّر احتمال الإنجاز
 خلال 23 يومًا بالتقريب الطبيعي.</p>
-<h2 id="s7-14">7.14 مراجع الفصل 7</h2>
+<h2 class="refs-head" id="s7-14">7.14 مراجع الفصل 7</h2>
 <p class="ref" dir="ltr">[1] Institute of Industrial and Systems Engineers, Industrial and
 Systems Engineering Body of Knowledge (ISE BoK), rev. ed., 2026.
 [Online]. Available:
@@ -4135,7 +4137,7 @@ NPV \approx 2577.83
 نفسها لأربع سنوات، بلا قيمة متبقية. المبالغ الآتية بالدينار: أ
 ثمنه 18,000 وتشغيله السنوي 2,000؛ ب ثمنه 24,000 وتشغيله 500. عند خصم 8%، قارن القيمة الحالية
 للتكلفة.</p>
-<h2 id="s8-11">8.11 مراجع الفصل 8</h2>
+<h2 class="refs-head" id="s8-11">8.11 مراجع الفصل 8</h2>
 <p class="ref" dir="ltr">[1] Institute of Industrial and Systems Engineers, Industrial and
 Systems Engineering Body of Knowledge (ISE BoK), rev. ed., 2026.
 [Online]. Available:
@@ -4597,7 +4599,7 @@ Continuity) الحد الأدنى الآمن للخدمة، ثم تربط الم
 للخدمة. احسب التوافر. ثم احسبه إذا كانت إتاحة مصدر كهربائهما
 المشترك 95% ومستقلة عن المضختين. إرشاد: تفشل
 الخدمة بسبب المضختين فقط عندما تتعطلان معًا.</p>
-<h2 id="s9-12">9.12 مراجع الفصل 9</h2>
+<h2 class="refs-head" id="s9-12">9.12 مراجع الفصل 9</h2>
 <p class="ref" dir="ltr">[1] Institute of Industrial and Systems Engineers, Industrial and
 Systems Engineering Body of Knowledge (ISE BoK), rev. ed., 2026.
 [Online]. Available:
