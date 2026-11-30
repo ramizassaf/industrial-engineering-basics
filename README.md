@@ -30,4 +30,4 @@
 | `media/` | أشكال الكتاب وصوره |
 | `assets/fonts/` | خطوط Amiri وNoto Sans Arabic وSTIX Two Math (رخصة SIL OFL) |
 
-© 2026 د. رامز عساف. يُنشر هذا المستودع برخصة MIT، انظر ملف [LICENSE](LICENSE).
+© 2026 د. رامز عساف، نشر ذاتي. يُنشر الكتاب برخصة المشاع الإبداعي [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/deed.ar): يجوز نسخه وتوزيعه مع نسبته إلى المؤلف، دون استخدام تجاري ودون تعديل. انظر ملف [LICENSE](LICENSE).
