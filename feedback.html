@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>شارك برأيك | أساسيات الهندسة الصناعية</title>
+<style>
+@font-face{font-family:'Noto Sans Arabic';font-weight:400;src:url(assets/fonts/noto-sans-arabic-arabic-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Noto Sans Arabic';font-weight:700;src:url(assets/fonts/noto-sans-arabic-arabic-700-normal.woff2) format('woff2')}
+@font-face{font-family:'Amiri';font-weight:400;src:url(assets/fonts/amiri-arabic-400-normal.woff2) format('woff2')}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Noto Sans Arabic',sans-serif;color:#1d2430;background:#f6f4ef;line-height:1.8}
+.topbar{display:flex;justify-content:space-between;align-items:center;padding:10px 20px;background:#14202e;color:#fff;font-size:15px}
+.topbar a{color:#fff;text-decoration:none}
+main{max-width:760px;margin:32px auto 64px;padding:0 18px}
+h1{font-size:30px;margin:0 0 6px;color:#14202e}
+.lead{color:#5b6472;margin:0 0 24px}
+.tabs{display:flex;gap:8px;margin-bottom:0}
+.tab{flex:1;padding:12px;border:1px solid #e3e0d8;border-bottom:none;border-radius:10px 10px 0 0;background:#ece9e2;font:inherit;font-weight:700;cursor:pointer;color:#5b6472}
+.tab[aria-selected=true]{background:#fff;color:#c2552d}
+.panel{background:#fff;border:1px solid #e3e0d8;border-radius:0 0 10px 10px;padding:24px}
+.panel[hidden]{display:none}
+label{display:block;font-weight:700;margin:14px 0 6px;font-size:15px}
+.hint{font-weight:400;color:#7a828f;font-size:13px}
+input,select,textarea{width:100%;font:inherit;padding:10px 12px;border:1px solid #cfd5dd;border-radius:8px;background:#fcfcfb}
+textarea{min-height:110px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:2px solid #c2552d33;border-color:#c2552d}
+.stars{display:flex;flex-direction:row-reverse;justify-content:flex-start;gap:4px}
+.stars input{display:none}
+.stars label{margin:0;font-size:34px;line-height:1;color:#d3d7dd;cursor:pointer}
+.stars input:checked ~ label,.stars label:hover,.stars label:hover ~ label{color:#e0a100}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.btn{border:none;border-radius:8px;padding:12px 22px;font:inherit;font-weight:700;cursor:pointer;text-decoration:none}
+.btn.primary{background:#c2552d;color:#fff}
+.btn.ghost{background:#fff;border:1.5px solid #9fb0c4;color:#14202e}
+.note{background:#f3f6fa;border-right:3px solid #9fb0c4;padding:10px 14px;border-radius:6px;font-size:14px;color:#3a4350;margin-top:18px}
+.error{color:#b3261e;font-size:14px;margin-top:10px;min-height:1em}
+.fallback{display:none;margin-top:16px}
+.fallback textarea{direction:rtl;min-height:160px;font-size:14px}
+footer{text-align:center;color:#7a828f;font-size:13px;padding:20px}
+</style>
+</head>
+<body>
+<nav class="topbar"><a href="index.html">← الصفحة الرئيسية</a><a href="book.html">اقرأ الكتاب</a></nav>
+<main>
+<h1>شارك برأيك</h1>
+<p class="lead">أرسل تصحيحًا لخطأ وجدته، أو اكتب مراجعة للكتاب. يقرأ المؤلف كل ما يصله، ولا تُنشر المراجعات على الموقع قبل موافقته.</p>
+
+<div class="tabs" role="tablist">
+ <button class="tab" role="tab" id="t-corr" aria-selected="true" aria-controls="p-corr">إرسال تصحيح</button>
+ <button class="tab" role="tab" id="t-rev" aria-selected="false" aria-controls="p-rev">كتابة مراجعة</button>
+</div>
+
+<section class="panel" id="p-corr" role="tabpanel" aria-labelledby="t-corr">
+ <form id="f-corr" novalidate>
+  <label for="c-where">موضع الخطأ <span class="hint">(الفصل أو رقم القسم أو المثال أو المعادلة)</span></label>
+  <input id="c-where" required placeholder="مثال: مثال 4.3، أو المعادلة (6.4)">
+  <label for="c-type">نوع الملاحظة</label>
+  <select id="c-type">
+   <option>خطأ حسابي أو في معادلة</option>
+   <option>خطأ لغوي أو إملائي</option>
+   <option>معلومة تحتاج تصحيحًا أو تحديثًا</option>
+   <option>جملة غير واضحة</option>
+   <option>أخرى</option>
+  </select>
+  <label for="c-text">النص الحالي <span class="hint">(اختياري)</span></label>
+  <textarea id="c-text" placeholder="انسخ الجملة أو الرقم كما ورد في الكتاب"></textarea>
+  <label for="c-fix">التصحيح المقترح</label>
+  <textarea id="c-fix" required placeholder="ما الصحيح، ولماذا؟"></textarea>
+  <label for="c-name">اسمك <span class="hint">(اختياري، لذكرك في الشكر)</span></label>
+  <input id="c-name">
+  <label for="c-email">بريدك الإلكتروني <span class="hint">(اختياري، للرد عليك)</span></label>
+  <input id="c-email" type="email" dir="ltr">
+  <p class="error" id="c-err"></p>
+  <div class="actions">
+   <button class="btn primary" type="submit" data-via="email">إرسال بالبريد الإلكتروني</button>
+   <button class="btn ghost" type="submit" data-via="github">إرسال عبر GitHub</button>
+  </div>
+ </form>
+ <div class="fallback" id="c-fb">
+  <p class="note">إذا لم يفتح تطبيق البريد، انسخ النص التالي وأرسله إلى <b dir="ltr">ramizassaf@najah.edu</b></p>
+  <textarea readonly id="c-fbtext"></textarea>
+ </div>
+</section>
+
+<section class="panel" id="p-rev" role="tabpanel" aria-labelledby="t-rev" hidden>
+ <form id="f-rev" novalidate>
+  <label>تقييمك للكتاب</label>
+  <div class="stars" id="r-stars">
+   <input type="radio" name="rating" id="s5" value="5"><label for="s5" title="5 نجوم">★</label>
+   <input type="radio" name="rating" id="s4" value="4"><label for="s4" title="4 نجوم">★</label>
+   <input type="radio" name="rating" id="s3" value="3"><label for="s3" title="3 نجوم">★</label>
+   <input type="radio" name="rating" id="s2" value="2"><label for="s2" title="نجمتان">★</label>
+   <input type="radio" name="rating" id="s1" value="1"><label for="s1" title="نجمة واحدة">★</label>
+  </div>
+  <label for="r-name">الاسم كما سيظهر مع المراجعة</label>
+  <input id="r-name" required>
+  <label for="r-role">الصفة <span class="hint">(اختياري، مثل: طالب هندسة صناعية، مهندس إنتاج، عضو هيئة تدريس)</span></label>
+  <input id="r-role">
+  <label for="r-text">المراجعة</label>
+  <textarea id="r-text" required placeholder="ما الذي أفادك في الكتاب؟ وما الذي يمكن تحسينه؟"></textarea>
+  <label for="r-email">بريدك الإلكتروني <span class="hint">(اختياري، لا يُنشر)</span></label>
+  <input id="r-email" type="email" dir="ltr">
+  <p class="error" id="r-err"></p>
+  <div class="actions">
+   <button class="btn primary" type="submit" data-via="email">إرسال بالبريد الإلكتروني</button>
+   <button class="btn ghost" type="submit" data-via="github">إرسال عبر GitHub</button>
+  </div>
+  <p class="note">تُنشر المراجعة في الصفحة الرئيسية بعد موافقة المؤلف، باسمك وصفتك وتقييمك فقط. بريدك لا يُنشر. المراجعات المرسلة عبر GitHub تظهر في صفحة المستودع العامة فور إرسالها.</p>
+ </form>
+ <div class="fallback" id="r-fb">
+  <p class="note">إذا لم يفتح تطبيق البريد، انسخ النص التالي وأرسله إلى <b dir="ltr">ramizassaf@najah.edu</b></p>
+  <textarea readonly id="r-fbtext"></textarea>
+ </div>
+</section>
+</main>
+<footer>أساسيات الهندسة الصناعية · د. رامز عساف</footer>
+<script>
+const EMAIL='ramizassaf@najah.edu';
+const REPO='https://github.com/ramizassaf/industrial-engineering-basics';
+const $=id=>document.getElementById(id);
+// tabs
+function show(which){
+  const c=which==='corr';
+  $('t-corr').setAttribute('aria-selected',c);$('t-rev').setAttribute('aria-selected',!c);
+  $('p-corr').hidden=!c;$('p-rev').hidden=c;
+}
+$('t-corr').onclick=()=>show('corr');$('t-rev').onclick=()=>show('rev');
+if(location.hash==='#review')show('rev');
+let via='email';
+document.querySelectorAll('button[data-via]').forEach(b=>b.addEventListener('click',()=>via=b.dataset.via));
+function send(subject,body,template,fields,fb,fbtext){
+  if(via==='github'){
+    const p=new URLSearchParams({template,title:subject,...fields});
+    window.open(REPO+'/issues/new?'+p.toString(),'_blank','noopener');
+    return;
+  }
+  $(fbtext).value='إلى: '+EMAIL+'\nالموضوع: '+subject+'\n\n'+body;
+  $(fb).style.display='block';
+  location.href='mailto:'+EMAIL+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
+}
+$('f-corr').addEventListener('submit',e=>{
+  e.preventDefault();
+  const where=$('c-where').value.trim(),fix=$('c-fix').value.trim();
+  if(!where||!fix){$('c-err').textContent='اكتب موضع الخطأ والتصحيح المقترح.';return;}
+  $('c-err').textContent='';
+  const type=$('c-type').value,cur=$('c-text').value.trim(),name=$('c-name').value.trim(),em=$('c-email').value.trim();
+  const subject='[تصحيح] أساسيات الهندسة الصناعية: '+where;
+  const body='الموضع: '+where+'\nالنوع: '+type+'\n\nالنص الحالي:\n'+(cur||'-')+'\n\nالتصحيح المقترح:\n'+fix+'\n\nالاسم: '+(name||'-')+'\nالبريد: '+(em||'-');
+  send(subject,body,'correction.yml',{location:where,kind:type,current:cur,fix:fix,name:name},'c-fb','c-fbtext');
+});
+$('f-rev').addEventListener('submit',e=>{
+  e.preventDefault();
+  const r=document.querySelector('input[name=rating]:checked');
+  const name=$('r-name').value.trim(),text=$('r-text').value.trim();
+  if(!r||!name||!text){$('r-err').textContent='اختر عدد النجوم، واكتب اسمك ومراجعتك.';return;}
+  $('r-err').textContent='';
+  const role=$('r-role').value.trim(),em=$('r-email').value.trim();
+  const subject='[مراجعة] أساسيات الهندسة الصناعية: '+r.value+' من 5';
+  const body='التقييم: '+r.value+' من 5\nالاسم: '+name+'\nالصفة: '+(role||'-')+'\n\nالمراجعة:\n'+text+'\n\nالبريد (لا يُنشر): '+(em||'-');
+  send(subject,body,'review.yml',{rating:r.value,name:name,role:role,review:text},'r-fb','r-fbtext');
+});
+</script>
+</body>
+</html>

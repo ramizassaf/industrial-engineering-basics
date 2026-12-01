@@ -1,0 +1,19 @@
+name: Set up labels
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/setup-labels.yml']
+  workflow_dispatch:
+permissions:
+  issues: write
+jobs:
+  labels:
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          R: ${{ github.repository }}
+        run: |
+          gh label create review --repo "$R" --color 1D76DB --description "مراجعة قارئ للكتاب" --force
+          gh label create correction --repo "$R" --color D93F0B --description "تصحيح مقترح" --force
+          gh label create approved --repo "$R" --color 0E8A16 --description "موافقة المؤلف على نشر المراجعة" --force

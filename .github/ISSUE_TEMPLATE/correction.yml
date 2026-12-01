@@ -1,0 +1,30 @@
+name: تصحيح
+description: أرسل تصحيحًا لخطأ في الكتاب
+title: "[تصحيح] "
+labels: ["correction"]
+body:
+  - type: input
+    id: location
+    attributes:
+      label: موضع الخطأ
+      description: الفصل أو رقم القسم أو المثال أو المعادلة
+    validations:
+      required: true
+  - type: input
+    id: kind
+    attributes:
+      label: نوع الملاحظة
+  - type: textarea
+    id: current
+    attributes:
+      label: النص الحالي
+  - type: textarea
+    id: fix
+    attributes:
+      label: التصحيح المقترح
+    validations:
+      required: true
+  - type: input
+    id: name
+    attributes:
+      label: الاسم

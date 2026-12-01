@@ -44,6 +44,18 @@ ol.chapters a:hover{border-color:#c2552d}
 .features{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .feature{background:#fff;border-radius:10px;padding:20px;border:1px solid #e3e0d8}
 .feature b{display:block;font-size:30px;color:#c2552d}
+#reviews{background:#fff}
+.rev-summary{font-size:18px;margin-bottom:18px;color:#3a4350}
+.stars-big{color:#e0a100;font-size:24px;letter-spacing:2px}
+.rev-list{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.rev{background:#f6f4ef;border-radius:10px;padding:18px;border:1px solid #e3e0d8}
+.rev p{font-family:'Amiri',serif;font-size:18px;margin:6px 0 10px}
+.rev-stars{color:#e0a100;letter-spacing:2px}
+.rev-by{color:#5b6472;font-size:14px}
+.rev-cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.btn.outline{border:1.5px solid #14202e;color:#14202e}
+.rev-note{color:#7a828f;font-size:13px}
+@media (max-width:820px){.rev-list{grid-template-columns:1fr}}
 footer{background:#14202e;color:#9fb0c4;text-align:center;padding:26px;font-size:14px}
 footer a{color:#e9b38f}
 @media (max-width:820px){.hero .wrap{grid-template-columns:1fr}.cover{order:-1}h1{font-size:40px}ol.chapters,.features{grid-template-columns:1fr}}
@@ -59,6 +71,7 @@ footer a{color:#e9b38f}
   <div class="actions">
    <a class="btn primary" href="Industrial_Engineering_Basics_Ramiz_Assaf.pdf" download>⬇ تحميل الكتاب PDF</a>
    <a class="btn ghost" href="book.html">اقرأ على الويب</a>
+   <a class="btn ghost" href="feedback.html">شارك برأيك</a>
   </div>
   <p class="meta">PDF بحجم A5 · 5.2 ميغابايت · مجاني</p>
  </div>
@@ -82,6 +95,27 @@ footer a{color:#e9b38f}
  </ol>
 </div></section>
 
+<section id="reviews"><div class="wrap">
+ <h2>آراء القراء</h2>
+ <div id="rev-summary" class="rev-summary"></div>
+ <div id="rev-list" class="rev-list"></div>
+ <div class="rev-cta">
+  <a class="btn primary" href="feedback.html#review">اكتب مراجعة</a>
+  <a class="btn outline" href="feedback.html">أرسل تصحيحًا</a>
+ </div>
+ <p class="rev-note">تُنشر المراجعات بعد موافقة المؤلف.</p>
+</div></section>
+<script>
+fetch('reviews.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{
+ const s=document.getElementById('rev-summary'),l=document.getElementById('rev-list');
+ if(!d.length){s.textContent='لا توجد مراجعات منشورة بعد. كن أول من يكتب مراجعة.';return;}
+ const avg=d.reduce((a,b)=>a+b.rating,0)/d.length;
+ const st=n=>'★'.repeat(n)+'☆'.repeat(5-n);
+ s.innerHTML='<span class="stars-big">'+st(Math.round(avg))+'</span> <b>'+avg.toFixed(1)+'</b> من 5 · '+d.length+' '+(d.length===1?'مراجعة':'مراجعات');
+ const esc=t=>t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+ l.innerHTML=d.map(r=>'<article class="rev"><div class="rev-stars">'+st(r.rating)+'</div><p>'+esc(r.text).replace(/\n/g,'<br>')+'</p><div class="rev-by"><b>'+esc(r.name)+'</b>'+(r.role?' · '+esc(r.role):'')+'</div></article>').join('');
+}).catch(()=>{});
+</script>
 <footer>© 2026 د. رامز عساف · نشر ذاتي · رخصة <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.ar">CC BY-NC-ND 4.0</a> · <a href="https://github.com/ramizassaf/industrial-engineering-basics">المستودع على GitHub</a></footer>
 </body>
 </html>
