@@ -97,3 +97,7 @@ h2+.h-en{margin-top:-14px}
 #g-pdf{position:fixed;top:14px;left:16px;z-index:11;font:700 14px 'Noto Sans Arabic',sans-serif;background:#c2552d;color:#fff;border:0;border-radius:20px;padding:7px 16px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.2)}
 @media print{#g-pdf{display:none!important}}
 @media print{.seg{display:none!important}}
+
+table.dense{font-size:.68em}
+table.dense th,table.dense td{padding:4px 10px}
+.body > .col.wide{flex:1.2}

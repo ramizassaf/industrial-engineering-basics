@@ -38,9 +38,9 @@
   help.addEventListener('click',()=>help.classList.remove('show'));
   document.addEventListener('keydown',e=>{
     if(e.ctrlKey||e.metaKey||e.altKey)return;
-    const k=e.key, rtl=lang!=='en';
-    if(['ArrowDown','PageDown',' ','Enter'].includes(k)||(k==='ArrowRight'&&!rtl)||(k==='ArrowLeft'&&rtl)){go(i+1);e.preventDefault();}
-    else if(['ArrowUp','PageUp','Backspace'].includes(k)||(k==='ArrowLeft'&&!rtl)||(k==='ArrowRight'&&rtl)){go(i-1);e.preventDefault();}
+    const k=e.key;
+    if(['ArrowRight','ArrowDown','PageDown',' ','Enter'].includes(k)){go(i+1);e.preventDefault();}
+    else if(['ArrowLeft','ArrowUp','PageUp','Backspace'].includes(k)){go(i-1);e.preventDefault();}
     else if(k==='Home')go(0);else if(k==='End')go(slides.length-1);
     else if('tTlL'.includes(k))cycle();
     else if('pP'.includes(k))pdf();
@@ -49,7 +49,7 @@
   });
   let x0=null;
   document.addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});
-  document.addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>50){const fwd=lang!=='en'?dx>0:dx<0;go(fwd?i+1:i-1);}x0=null;});
+  document.addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>50){const fwd=dx<0;go(fwd?i+1:i-1);}x0=null;});
   window.addEventListener('resize',fit);
   fit();setAll(lang);
   const h=parseInt(location.hash.slice(1),10);go(isNaN(h)?0:h-1);
