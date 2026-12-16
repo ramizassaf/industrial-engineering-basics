@@ -28,6 +28,7 @@
 | `book.html` | النص الكامل للقراءة على الويب |
 | `Industrial_Engineering_Basics_Ramiz_Assaf.pdf` | الكتاب بصيغة PDF بمقاس A5 |
 | `slides/` | عرض لكل فصل (`ch1.html` إلى `ch9.html`) لمقرر مدخل إلى الهندسة الصناعية؛ ثلاثة أوضاع للغة وحفظ PDF |
+| `audio/ch1.mp3` | الفصل الأول صوتيًا (24 دقيقة، MP3) |
 | `media/` | أشكال الكتاب وصوره |
 | `assets/fonts/` | خطوط Amiri وNoto Sans Arabic وSTIX Two Math (رخصة SIL OFL) |
 
